@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Seed to Harvest",
+    "slug": "seed-to-harvest",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "seedtoharvest",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2D5016"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alexsoftwaredevelopment.seedtoharvest"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2D5016",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.alexsoftwaredevelopment.seedtoharvest"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-image-picker",
+      "expo-document-picker"
+    ]
+  }
+}

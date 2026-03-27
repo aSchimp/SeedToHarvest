@@ -1,7 +1,32 @@
-# logs and symlinks
+# Legacy Rhodes
 rholog.txt
 rholog-*
 sim-*
-
-# build output
 bin/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Expo
+.expo/
+dist/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Metro
+.metro-health-check*
+
+# macOS
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
