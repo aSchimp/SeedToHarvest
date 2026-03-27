@@ -1,18 +1,62 @@
-Seed to Harvest
-=============
+# Seed to Harvest
 
-A cross-platform mobile app for crop records - designed with the organic farmer in mind.
+A cross-platform mobile app for crop records — designed with the organic farmer in mind.
 
-Cross-platform capabilities
----------------
-Seed to Harvest is built on the Rhodes Framework (part of the RhoMobile Suite), which allows it to be used on multiple mobile platforms with only minor changes to the code. The current version is for iOS devices. More information about the RhoMobile Suite can be found [here](http://www.motorolasolutions.com/US-EN/Business+Product+and+Services/Software+and+Applications/RhoMobile+Suite). The GitHub repository for the Rhodes Framework can be found [here](https://github.com/rhomobile/rhodes). Note that Seed to Harvest uses an older version of the framework.
+## Tech Stack
 
-Disclaimer
----------------
-I haven't touched this code since the beginning of 2012, so it may or may not run properly on newer mobile devices.
+- **React Native** with **Expo SDK 55**
+- **TypeScript** with strict mode
+- **Expo Router** for file-based navigation
+- **Drizzle ORM** + **expo-sqlite** for local-first offline storage
+- **Zod** for form validation
 
-License
----------------
+## Features
+
+- Crop & cultivar tracking (annual, biennial, perennial)
+- Planting records with pot-on & transplant parent-child chains
+- Harvest, input, sales & miscellaneous record tracking
+- Field management & field activity records
+- Multi-year growing season support
+- Photo attachments on planting, harvest & field records
+- Full-text search across all records
+- Dashboard with season statistics
+- Report generation with PDF export
+- JSON backup & restore with auto-backup support
+- Works completely offline
+
+## Getting Started
+
+```bash
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `i` for iOS simulator / `a` for Android emulator.
+
+## Project Structure
+
+```
+src/
+  app/          # Expo Router screens (file-based routing)
+    (tabs)/     # Bottom tab navigator (Home, Crops, Fields, Reports, Settings)
+    crop/       # Crop detail & planting records
+    planting/   # Planting CRUD, pot-on, transplant, history
+    harvest/    # Harvest record CRUD
+    input/      # Input record CRUD
+    sales/      # Sales record CRUD
+    misc/       # Misc record CRUD
+    field/      # Field CRUD
+    field-record/ # Field record CRUD
+    season/     # Growing season management
+  db/           # Drizzle schema, database client, seed data
+  hooks/        # React hooks for data access & season context
+  components/   # Reusable UI components
+  utils/        # Validation, search, backup, reports, planting operations
+  constants/    # Crop type & planting type enums
+  types/        # TypeScript type definitions
+```
+
+## License
 
 Copyright (c) 2012-2013 Alex Schimp
 
