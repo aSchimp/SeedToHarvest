@@ -64,7 +64,7 @@ export default function EditPlantingScreen() {
     }
 
     db.update(plantingRecords)
-      .set({ plantingDate, location, amount, notes, photoUri })
+      .set({ cultivarName, plantingDate, location, amount, notes, photoUri })
       .where(eq(plantingRecords.plantingRecordId, plantingRecordId))
       .run();
 

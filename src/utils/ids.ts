@@ -9,7 +9,7 @@ export function getNextPlantingRecordId(): number {
     .orderBy(desc(schema.plantingRecords.plantingRecordId))
     .limit(1)
     .get();
-  return last ? last.plantingRecordId + 1 : 0;
+  return last ? last.plantingRecordId + 1 : 1;
 }
 
 export function getNextHarvestRecordId(): number {
@@ -19,7 +19,7 @@ export function getNextHarvestRecordId(): number {
     .orderBy(desc(schema.harvestRecords.harvestRecordId))
     .limit(1)
     .get();
-  return last ? last.harvestRecordId + 1 : 0;
+  return last ? last.harvestRecordId + 1 : 1;
 }
 
 export function getNextInputRecordId(): number {
@@ -29,7 +29,7 @@ export function getNextInputRecordId(): number {
     .orderBy(desc(schema.inputRecords.inputRecordId))
     .limit(1)
     .get();
-  return last ? last.inputRecordId + 1 : 0;
+  return last ? last.inputRecordId + 1 : 1;
 }
 
 export function getNextSalesRecordId(): number {
@@ -39,7 +39,7 @@ export function getNextSalesRecordId(): number {
     .orderBy(desc(schema.salesRecords.salesRecordId))
     .limit(1)
     .get();
-  return last ? last.salesRecordId + 1 : 0;
+  return last ? last.salesRecordId + 1 : 1;
 }
 
 export function getNextMiscRecordId(): number {
@@ -49,7 +49,7 @@ export function getNextMiscRecordId(): number {
     .orderBy(desc(schema.miscRecords.miscRecordId))
     .limit(1)
     .get();
-  return last ? last.miscRecordId + 1 : 0;
+  return last ? last.miscRecordId + 1 : 1;
 }
 
 export function getNextFieldRecordId(): number {
@@ -59,5 +59,5 @@ export function getNextFieldRecordId(): number {
     .orderBy(desc(schema.fieldRecords.fieldRecordId))
     .limit(1)
     .get();
-  return last ? last.fieldRecordId + 1 : 0;
+  return last ? last.fieldRecordId + 1 : 1;
 }
