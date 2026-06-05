@@ -84,15 +84,15 @@ class HarvestRecordController < Rho::RhoController
   # POST /HarvestRecord/create
   def create
     # unformat the harvest date for database
-    @params['harvestrecord']['HarvestDate'] = Time.parse(@params['harvestrecord']['HarvestDate'], "%b %-d, %Y")
+    @params['harvestrecord']['HarvestDate'] = Time.strptime(@params['harvestrecord']['HarvestDate'], "%b %-d, %Y").strftime("%Y-%m-%d")
     @harvestrecord = HarvestRecord.create(@params['harvestrecord'])
   end
 
   # POST /HarvestRecord/{1}/update
   def update
     # unformat the harvest date for database
-    @params['harvestrecord']['HarvestDate'] = Time.parse(@params['harvestrecord']['HarvestDate'], "%b %-d, %Y")
-    
+    @params['harvestrecord']['HarvestDate'] = Time.strptime(@params['harvestrecord']['HarvestDate'], "%b %-d, %Y").strftime("%Y-%m-%d")
+
     @harvestrecord = HarvestRecord.find(@params['id'])
     @harvestrecord.update_attributes(@params['harvestrecord']) if @harvestrecord
   end

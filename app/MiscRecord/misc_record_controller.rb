@@ -75,14 +75,14 @@ class MiscRecordController < Rho::RhoController
   # POST /MiscRecord/create
   def create
     # unformat the misc record date for database
-    @params['miscrecord']['Date'] = Time.parse(@params['miscrecord']['Date'], "%b %-d, %Y")
+    @params['miscrecord']['Date'] = Time.strptime(@params['miscrecord']['Date'], "%b %-d, %Y").strftime("%Y-%m-%d")
     @miscrecord = MiscRecord.create(@params['miscrecord'])
   end
 
   # POST /MiscRecord/{1}/update
   def update
     # unformat the misc date for database
-    @params['miscrecord']['Date'] = Time.parse(@params['miscrecord']['Date'], "%b %-d, %Y")
+    @params['miscrecord']['Date'] = Time.strptime(@params['miscrecord']['Date'], "%b %-d, %Y").strftime("%Y-%m-%d")
     
     @miscrecord = MiscRecord.find(@params['id'])
     @miscrecord.update_attributes(@params['miscrecord']) if @miscrecord

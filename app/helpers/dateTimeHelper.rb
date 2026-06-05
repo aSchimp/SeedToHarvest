@@ -9,7 +9,7 @@ module DateTimeHelper
       if(currentFieldDate.nil? || currentFieldDate == '')
         preset_time = Time.new
       else
-        preset_time = Time.parse(currentFieldDate, "%b %-d, %Y")
+        preset_time = Time.strptime(currentFieldDate, "%b %-d, %Y")
       end
       
       DateTimePicker.set_change_value_callback url_for(:action => :dateTimePickerCallback)

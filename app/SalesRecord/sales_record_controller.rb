@@ -83,7 +83,7 @@ class SalesRecordController < Rho::RhoController
   # POST /SalesRecord/create
   def create
     # unformat the sales date for database
-    @params['salesrecord']['Date'] = Time.parse(@params['salesrecord']['Date'], "%b %-d, %Y")
+    @params['salesrecord']['Date'] = Time.strptime(@params['salesrecord']['Date'], "%b %-d, %Y").strftime("%Y-%m-%d")
     @salesrecord = SalesRecord.create(@params['salesrecord'])
   end
 
@@ -92,8 +92,8 @@ class SalesRecordController < Rho::RhoController
     @salesrecord = SalesRecord.find(@params['id'])
       
     # unformat the sales date for database
-    @params['salesrecord']['Date'] = Time.parse(@params['salesrecord']['Date'], "%b %-d, %Y")
-      
+    @params['salesrecord']['Date'] = Time.strptime(@params['salesrecord']['Date'], "%b %-d, %Y").strftime("%Y-%m-%d")
+
     @salesrecord.update_attributes(@params['salesrecord']) if @salesrecord
   end
 

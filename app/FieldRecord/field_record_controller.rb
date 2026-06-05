@@ -71,8 +71,8 @@ class FieldRecordController < Rho::RhoController
   # POST /FieldRecord/create
   def create
     # unformat the field record date for the database
-    @params['fieldrecord']['Date'] = Time.parse(@params['fieldrecord']['Date'], "%b %-d, %Y")
-    
+    @params['fieldrecord']['Date'] = Time.strptime(@params['fieldrecord']['Date'], "%b %-d, %Y").strftime("%Y-%m-%d")
+
     @fieldrecord = FieldRecord.create(@params['fieldrecord'])
     
   end
@@ -80,8 +80,8 @@ class FieldRecordController < Rho::RhoController
   # POST /FieldRecord/{1}/update
   def update
     # unformat the field record date for the database
-    @params['fieldrecord']['Date'] = Time.parse(@params['fieldrecord']['Date'], "%b %-d, %Y")
-    
+    @params['fieldrecord']['Date'] = Time.strptime(@params['fieldrecord']['Date'], "%b %-d, %Y").strftime("%Y-%m-%d")
+
     @fieldrecord = FieldRecord.find(@params['id'])
     @fieldrecord.update_attributes(@params['fieldrecord']) if @fieldrecord
       

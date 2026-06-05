@@ -101,8 +101,8 @@ module ApplicationHelper
 
   def format_latlon_for_mapping(latitude, longitude)
     result = ""
-    result += ("&latitude=" + Rho::RhoSupport.url_encode(latitude)) if latitude.length > 0
-    result += ("&longitude=" + Rho::RhoSupport.url_encode(longitude)) if longitude.length > 0
+    result += ("&latitude=" + Rho::RhoSupport.url_encode(latitude)) if !latitude.nil? && latitude.length > 0
+    result += ("&longitude=" + Rho::RhoSupport.url_encode(longitude)) if !longitude.nil? && longitude.length > 0
     result
   end
 

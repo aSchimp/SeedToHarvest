@@ -149,8 +149,8 @@ class PlantingRecordController < Rho::RhoController
   # POST /PlantingRecord/create
   def create
     #unformat the planting date for the database
-    @params['plantingrecord']['PlantingDate'] = Time.parse(@params['plantingrecord']['PlantingDate'], "%b %-d, %Y")
-    
+    @params['plantingrecord']['PlantingDate'] = Time.strptime(@params['plantingrecord']['PlantingDate'], "%b %-d, %Y").strftime("%Y-%m-%d")
+
     @plantingrecord = PlantingRecord.create(@params['plantingrecord'])
     
     # if there is not more of the original planting, then hide the parent record
@@ -170,7 +170,7 @@ class PlantingRecordController < Rho::RhoController
   # POST /PlantingRecord/{1}/update
   def update
     #unformat the planting date for the database
-    @params['plantingrecord']['PlantingDate'] = Time.parse(@params['plantingrecord']['PlantingDate'], "%b %-d, %Y")
+    @params['plantingrecord']['PlantingDate'] = Time.strptime(@params['plantingrecord']['PlantingDate'], "%b %-d, %Y").strftime("%Y-%m-%d")
       
     db = ::Rho::RHO.get_src_db('PlantingRecord')
     db.start_transaction

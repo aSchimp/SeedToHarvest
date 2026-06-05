@@ -65,7 +65,7 @@ class InputRecordController < Rho::RhoController
       recordsToDelete = []
       @earlierInputRecords.each do |eRecord|
         if Time.parse(eRecord.InputDate).year != selSeasonYear
-          recordToDelete.push(eRecord)
+          recordsToDelete.push(eRecord)
         end
       end
       recordsToDelete.each do |r|
@@ -139,7 +139,7 @@ class InputRecordController < Rho::RhoController
   # POST /InputRecord/create
   def create
     # unformat the input date for database
-    @params['inputrecord']['InputDate'] = Time.parse(@params['inputrecord']['InputDate'], "%b %-d, %Y")
+    @params['inputrecord']['InputDate'] = Time.strptime(@params['inputrecord']['InputDate'], "%b %-d, %Y").strftime("%Y-%m-%d")
     @inputrecord = InputRecord.create(@params['inputrecord'])
   end
 
@@ -148,7 +148,7 @@ class InputRecordController < Rho::RhoController
     @inputrecord = InputRecord.find(@params['id'])
       
     # unformat the input date for the database
-    @params['inputrecord']['InputDate'] = Time.parse(@params['inputrecord']['InputDate'], "%b %-d, %Y")
+    @params['inputrecord']['InputDate'] = Time.strptime(@params['inputrecord']['InputDate'], "%b %-d, %Y").strftime("%Y-%m-%d")
     @inputrecord.update_attributes(@params['inputrecord']) if @inputrecord
   end
 
